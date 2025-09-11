@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Flatpickr from "react-flatpickr";
+import "flatpickr/dist/flatpickr.min.css";
 
 const categories = [
   { id: "shopping", name: "Shopping", icon: "🛒" },
@@ -111,10 +113,19 @@ function AddTask() {
             </div>
             <div >
               <div className="flex items-center py-2 border border-gray-300 rounded-xl">
-                <input
-                  type="time"
+                <span className="mr-2 text-gray-500">🕒</span>
+                <Flatpickr
+                 
                   value={taskTime}
-                  onChange={(e) => setTaskTime(e.target.value)}
+                  onChange={([date]) => setTaskTime(date)}
+                  options={{
+                    enableTime: true,
+                    noCalendar: true,
+                    dateFormat: "H:i",
+                    time_24hr: true,
+                    
+                  }}
+                  className="w-full border-none outline-none bg-transparent"
                 />  
             </div>
             {error.time && (

@@ -8,7 +8,7 @@ function App() {
       <Routes >
         <Route path="/" element={<Home />} />
         <Route path="/add" element={<AddTask />} />
-           <Route path="*" element={<Home />} />
+            <Route path="*" element={<Home />} /> 
       </Routes>
     
   );
